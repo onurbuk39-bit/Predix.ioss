@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: predix-ios
+    runtime: docker
+    plan: starter
+    disk:
+      name: predix-mobile-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PREDIX_DATA_DIR
+        value: /var/data
+      - key: PREDIX_REQUIRE_AUTH
+        value: '1'
+      - key: PREDIX_PASSWORD
+        sync: false
